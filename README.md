@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Evelyn Oviangbede's portfolio
 
-## Getting Started
+Next.js 16 App Router portfolio using TypeScript, React Server Components, Lora, and DM Sans. Read AGENTS.md before changes. npm is the package manager.
 
-First, run the development server:
+## Development
+Run `npm install` and `npm run dev`. `npm run lint` checks lint rules. `npm run build` uses the supported Webpack pipeline, type-checks and exports production assets to `out/`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Structure
+- `app/page.tsx`: homepage.
+- `lib/projects.ts`: approved project descriptions used by `app/work/[slug]/page.tsx`.
+- `app/academic/page.tsx`: education and academic interests.
+- `lib/learning.ts`: courses, providers, and status.
+- `app/resume/page.tsx`: current résumé with print styling. The only custom Client Component is the print button.
+- `lib/site.ts`: public contact links, origin, and page metadata.
+- `app/social.png/route.tsx`: static Open Graph card.
+- `app/sitemap.ts` and `app/robots.ts`: crawler metadata.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publishing
+The app uses static export: Server Components render during the build. `.openai/hosting.json` declares `out/` as the public output. Private Sites hosting requires sign-in and is not publicly indexable. Update `site.url` and rebuild before moving to a different domain. A public release requires review of current role titles, learning status, project descriptions, and the résumé.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The résumé uses the latest supplied corrections. The original CV PDF is not served because its employment history and combined 85% metric are outdated. Browser printing can save the updated résumé as PDF.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No client code, screenshots, or internal artifacts are included. No analytics or contact-form service is configured; contact links use email, LinkedIn, and GitHub.

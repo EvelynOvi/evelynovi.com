@@ -1,69 +1,22 @@
-import Image from "next/image";
-import styles from "./page.module.css";
-
+import Link from "next/link";
+import { Arrow } from "@/components/site-chrome";
+import { pageMetadata, site } from "@/lib/site";
+export const metadata = pageMetadata("Software Engineer", site.description, "/");
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main id="main">
+    <section className="hero shell" aria-labelledby="intro-title">
+      <div className="eyebrow"><span className="small-rule" /> EVELYN OVIANGBEDE <span className="eyebrow-detail">SOFTWARE ENGINEER</span></div>
+      <div className="hero-grid"><div className="hero-copy"><h1 id="intro-title">Thoughtful engineering.<br /><em>Dependable software.</em></h1><p className="hero-description">I build software that makes complex work simpler. My experience spans financial services, automation, and the systems that keep things running.</p><div className="hero-actions"><a href="#work" className="button">Explore my work <Arrow /></a><a className="text-link" href={`mailto:${site.email}`}>Let’s connect <Arrow diagonal /></a></div></div><aside className="hero-note" aria-label="Selected work in numbers"><span className="note-label">FROM MY WORK</span><div className="big-stat">10 hours<span>to</span>20 minutes<span className="stat-caption">Quote computation, automated.</span></div><div className="note-bottom"><span>Less manual work.<br />More time for what matters.</span><Link href="/work/reporting-portal/" aria-label="Read the reporting portal project"><Arrow diagonal /></Link></div></aside></div>
+      <div className="hero-foot"><span><span className="status-dot" /> Currently at Cavista Technologies</span><span>Based in Lagos, Nigeria <span aria-hidden="true">↗</span></span></div>
+    </section>
+    <section className="work-section section-pad" id="work" aria-labelledby="work-title"><div className="shell"><div className="section-heading"><div><p className="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Systems with a purpose.</h2></div><p>A selection of the problems I’ve worked on,<br className="desktop-break" /> and the engineering behind them.</p></div>
+      <Link href="/work/reporting-portal/" className="featured-project"><div className="feature-story"><div className="project-kicker">FMDQ GROUP <span>FINANCIAL SERVICES</span></div><h3>Making reporting<br />less manual.</h3><p>A data reporting portal used by over 30 member banks, with automated workflows and better visibility into operations.</p><div className="tags"><span>Workflow automation</span><span>Telemetry</span><span>Authorization</span></div><span className="project-cta">Explore the project <Arrow /></span></div><div className="feature-evidence"><div><span className="evidence-label">THE REACH</span><strong>30+</strong><span>member banks</span></div><div className="evidence-line" /><div><span className="evidence-label">THE CHANGE</span><strong>10h <span aria-hidden="true">→</span> 20m</strong><span>to compute final quotes</span></div><span className="evidence-foot">Reporting portal / FMDQ Group</span></div></Link>
+      <div className="project-grid"><Link href="/work/oms/" className="project-card"><div className="project-card-top"><span>02 / OPENFACTOR TECH</span><Arrow diagonal /></div><h3>Communications,<br />from event to delivery.</h3><p>An Output Management System spanning event ingestion, campaigns, notification delivery, and operational monitoring.</p><div className="tags"><span>C# / ASP.NET Core</span><span>RabbitMQ</span></div><span className="project-cta">Explore OMS <Arrow /></span></Link><Link href="/work/godat/" className="project-card"><div className="project-card-top"><span>03 / OPENFACTOR TECH</span><Arrow diagonal /></div><h3>Connecting the<br />travel workflow.</h3><p>A travel management portal with independently deployable booking, ticketing, analytics, and identity services.</p><div className="tags"><span>Microservices</span><span>Azure</span></div><span className="project-cta">Explore GODAT <Arrow /></span></Link></div>
+      <div className="work-footnote"><p>Client work is confidential. These project notes describe my contributions without sharing private code or client materials.</p><Link href="/work/pedcentral/" className="text-link">Also: PEDCentral <Arrow /></Link></div>
+    </div></section>
+    <section className="shell section-pad about-section" id="about" aria-labelledby="about-title"><div><p className="eyebrow">02 / A LITTLE ABOUT ME</p><h2 id="about-title">A practical mind.<br /><em>A curious one, too.</em></h2><p className="about-lead">I’m Evelyn, a software engineer with a background in Food Science and Technology.</p><p>My path has taken me from depository operations into building the software behind business workflows. At FMDQ, I worked closely with operations and compliance teams to turn requirements into tools people could use every day.</p><p>I now work full-time at Cavista Technologies, supporting technology solutions for Axxess. Alongside that, I work with OpenFactor Tech on a contract basis. I’m also developing my interests in AI and data systems.</p><Link href="/resume/" className="text-link">More about my experience <Arrow /></Link></div><aside className="toolkit"><p className="eyebrow">WHAT I WORK WITH</p><div><h3>Build</h3><p>C# · ASP.NET Core · JavaScript · Node.js</p></div><div><h3>Connect</h3><p>REST APIs · Microservices · RabbitMQ · CQRS</p></div><div><h3>Run & maintain</h3><p>Microsoft Azure · SQL Server · Git · Technical documentation</p></div><div className="credential"><span aria-hidden="true">✳</span><p>Microsoft Certified<br /><strong>Azure Developer Associate</strong></p></div></aside></section>
+    <section className="experience-section section-pad" aria-labelledby="experience-title"><div className="shell"><div className="section-heading"><div><p className="eyebrow">03 / EXPERIENCE</p><h2 id="experience-title">Where I’ve contributed.</h2></div><Link className="text-link" href="/resume/">View full résumé <Arrow /></Link></div><div className="experience-list"><article><span className="experience-date">AUG 2026 TO PRESENT</span><div><h3>Cavista Technologies</h3><p>Software engineering · Full-time</p></div><p>Technology solutions supporting Axxess and healthcare at home.</p></article><article><span className="experience-date">NOV 2025 TO PRESENT</span><div><h3>OpenFactor Tech</h3><p>Software engineering · Contract</p></div><p>OMS and GODAT, spanning communications and travel management.</p></article><article><span className="experience-date">MAY 2024 TO MAR 2026</span><div><h3>FMDQ Group</h3><p>Fullstack Developer</p></div><p>Reporting automation, document management, and operational tools.</p></article></div></div></section>
+    <section className="shell academic-teaser section-pad" aria-labelledby="academic-title"><div><p className="eyebrow">04 / CONTINUING TO LEARN</p><h2 id="academic-title">An interest in what’s next.</h2><p>I’m interested in AI, data systems, and how software can help address complex societal challenges. My next academic step is advanced study in AI and software engineering.</p><Link href="/academic/" className="text-link">Explore my academic profile <Arrow /></Link></div><div className="academic-stat"><span>FEDERAL UNIVERSITY OF TECHNOLOGY AKURE</span><strong>4.35<span>/ 5.0</span></strong><p>B.Tech, Food Science and Technology<br />Top 5% of graduating class · 2023</p></div></section>
+    <section className="contact-section" id="contact" aria-labelledby="contact-title"><div className="shell contact-inner"><p className="eyebrow">LET’S CONNECT</p><h2 id="contact-title">Good work starts<br />with a conversation.</h2><p>For software engineering opportunities, academic conversations,<br className="desktop-break" /> or a thoughtful exchange of ideas.</p><a className="contact-email" href={`mailto:${site.email}`}>{site.email}<Arrow diagonal /></a><div className="contact-links"><a href={site.linkedin}>LinkedIn <Arrow diagonal /></a><a href={site.github}>GitHub <Arrow diagonal /></a><Link href="/resume/">Résumé <Arrow diagonal /></Link></div></div></section>
+  </main>;
 }
