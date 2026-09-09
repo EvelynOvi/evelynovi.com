@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 export const site = {
   name: "Evelyn Oviangbede",
-  url: "https://evelyn-oviangbede.sunset-glade-2281.chatgpt.site",
+  url: "https://evelyn-oviangbede.oviangbedeevelyn.chatgpt.site",
   email: "oviangbedeevelyn@gmail.com",
   linkedin: "https://www.linkedin.com/in/evelynovi/",
   github: "https://github.com/EvelynOvi",
