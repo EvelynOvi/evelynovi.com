@@ -62,7 +62,7 @@ Build Evelyn Oviangbede's portfolio with Next.js and the App Router. Primary aud
 - Use web research for material layout, navigation, color, typography, SEO, accessibility, and implementation decisions. Prefer official documentation, recognized standards, and credible usability research. Cite sources and separate evidence from preference.
 - Agree on layout, typography, and color before implementation. Extend the approved direction consistently.
 - Background: ivory #FAF8F5. Text: deep ink #232139. Accent: plum #654889. Primary button text: white #FFFFFF.
-- Google Fonts: Lora for major headings, DM Sans for body copy and navigation. Self-host with next/font/google.
+- Google Fonts: Lora for major headings, DM Sans for body copy and navigation. Bundle their font files and licenses under app/fonts and self-host with next/font/local. Do not fetch fonts during builds. Evelyn approved local bundling to avoid the Google Fonts loader failure on Vercel.
 - Support mobile and larger screens, readable content, clear hierarchy, consistent spacing, and obvious navigation.
 - Use motion purposefully and respect reduced-motion preferences.
 
